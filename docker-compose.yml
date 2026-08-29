@@ -1,0 +1,18 @@
+services:
+  thunder-mover:
+    build: .
+    image: thunder-download-mover:latest
+    container_name: thunder-download-mover
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8080}:8080"
+    environment:
+      MONITOR_DIR: /downloads
+      DESTINATION_DIR: /completed
+      STABLE_SECONDS: "${STABLE_SECONDS:-10}"
+      SCAN_INTERVAL: "${SCAN_INTERVAL:-2}"
+      LOG_LEVEL: "${LOG_LEVEL:-INFO}"
+    volumes:
+      - "${THUNDER_DOWNLOAD_DIR:-./downloads}:/downloads"
+      - "${COMPLETED_DIR:-./completed}:/completed"
+      - "${APP_DATA_DIR:-./data}:/data"

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>迅雷下载搬运器</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" role="img"><path d="M17.8 2 6 17.1h8.2L12.5 30 26 12.7h-8.6L17.8 2Z"/></svg>
+        </div>
+        <div>
+          <p class="eyebrow">THUNDER MOVER</p>
+          <h1>迅雷下载搬运器</h1>
+        </div>
+      </div>
+      <div id="connection" class="connection is-waiting">
+        <span class="pulse"></span><span>正在连接</span>
+      </div>
+    </header>
+
+    <section id="warning" class="warning" hidden></section>
+
+    <section class="stats" aria-label="任务统计">
+      <article class="stat-card active-stat">
+        <div class="stat-icon" aria-hidden="true">↓</div>
+        <div>
+          <p>正在下载</p>
+          <strong id="active-count">—</strong>
+          <span>个待完成文件</span>
+        </div>
+      </article>
+      <article class="stat-card complete-stat">
+        <div class="stat-icon" aria-hidden="true">✓</div>
+        <div>
+          <p>已完成并移动</p>
+          <strong id="moved-count">—</strong>
+          <span id="moved-bytes">累计 —</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="dashboard-grid">
+      <div class="content-column">
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">LIVE QUEUE</p>
+              <h2>当前任务</h2>
+            </div>
+            <span id="last-scan" class="muted">尚未扫描</span>
+          </div>
+          <div id="active-list" class="file-list" aria-live="polite">
+            <div class="empty-state"><span class="empty-icon">…</span><p>正在读取任务</p></div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">RECENT MOVES</p>
+              <h2>最近已移动</h2>
+            </div>
+          </div>
+          <div id="history-list" class="history-list">
+            <div class="empty-state"><span class="empty-icon">✓</span><p>暂无移动记录</p></div>
+          </div>
+        </article>
+      </div>
+
+      <aside class="panel settings-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">SETTINGS</p>
+            <h2>监控设置</h2>
+          </div>
+        </div>
+        <form id="settings-form">
+          <label>
+            <span>监控目录</span>
+            <input id="monitor-dir" name="monitor_dir" autocomplete="off" placeholder="/downloads" required>
+            <small>迅雷下载文件所在的容器内路径</small>
+          </label>
+          <label>
+            <span>目标目录</span>
+            <input id="destination-dir" name="destination_dir" autocomplete="off" placeholder="/completed" required>
+            <small>完成后保持子目录结构移动到这里</small>
+          </label>
+          <div class="field-row">
+            <label>
+              <span>稳定等待</span>
+              <div class="input-suffix"><input id="stable-seconds" name="stable_seconds" type="number" min="2" max="86400" required><b>秒</b></div>
+            </label>
+            <label>
+              <span>扫描间隔</span>
+              <div class="input-suffix"><input id="scan-interval" name="scan_interval" type="number" min="0.5" max="3600" step="0.5" required><b>秒</b></div>
+            </label>
+          </div>
+          <label>
+            <span>临时文件扩展名</span>
+            <textarea id="temp-extensions" name="temp_extensions" rows="3" spellcheck="false"></textarea>
+            <small>用逗号分隔；匹配这些扩展名时绝不会移动</small>
+          </label>
+          <label class="switch-row">
+            <span><b>递归监控子目录</b><small>保留相对目录结构</small></span>
+            <input id="recursive" name="recursive" type="checkbox">
+            <i aria-hidden="true"></i>
+          </label>
+          <button id="save-button" type="submit">保存并立即应用</button>
+          <p class="security-note">目录必须先通过 Docker 挂载到容器中。监控目录与目标目录不可重叠。</p>
+        </form>
+      </aside>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

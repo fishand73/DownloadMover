@@ -1,0 +1,14 @@
+.git
+.gitignore
+.venv
+__pycache__
+*.py[cod]
+*.db
+*.log
+.pytest_cache
+.mypy_cache
+data
+downloads
+completed
+tests
+README.md
